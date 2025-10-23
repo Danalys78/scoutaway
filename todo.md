@@ -33,13 +33,13 @@
 
 ## Phase 3: Event Display & Management
 
-- [ ] **Data Modeling:** Create Dart models for `events` and `user_events`.
-- [ ] **Backend Data:** Populate the `events` collection in Firestore with sample data.
-- [ ] **Home Page Feed:** Fetch and display events from Firestore in a vertically scrolling grid of cards, 2 across, on the home screen.
-- [ ] **Event Page (Information)::** Display detailed event information.
-- [ ] **"Save as Favourite" Feature:** Implement the "Save as Favourite" functionality.
-- [ ] **Drawer Integration:** Populate the "Saved Events" list in the drawer.
-- [ ] **Search Functionality:** Implement search for events by name and location.
+- [x] **Data Modeling:** Create Dart models for `events` and `user_events`.
+- [x] **Backend Data:** Populate the `events` collection in Firestore with sample data.
+- [x] **Home Page Feed:** Fetch and display events from Firestore in a vertically scrolling grid of cards, 2 across, on the home screen.
+- [x] **Event Page (Information)::** Display detailed event information.
+- [x] **"Save as Favourite" Feature:** Implement the "Save as Favourite" functionality.
+- [x] **Drawer Integration:** Populate the "Saved Events" list in the drawer.
+- [x] **Search Functionality:** Implement search for events by name and location.
 
 ## Phase 4: Mapbox Integration & Core Map Features
 

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:scoutaway/models/event.dart';
 
 class EventPage extends StatefulWidget {
-  const EventPage({super.key});
+  final Event event;
+
+  const EventPage({super.key, required this.event});
 
   @override
   State<EventPage> createState() => _EventPageState();
@@ -10,12 +13,18 @@ class EventPage extends StatefulWidget {
 class _EventPageState extends State<EventPage> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _widgetOptions = <Widget>[
-    Text('Information'),
-    Text('Map'),
-    Text('Schedule'),
-    Text('Friends'),
-  ];
+  late final List<Widget> _widgetOptions;
+
+  @override
+  void initState() {
+    super.initState();
+    _widgetOptions = <Widget>[
+      _EventInformationTab(event: widget.event),
+      const Text('Map'),
+      const Text('Schedule'),
+      const Text('Friends'),
+    ];
+  }
 
   void _onItemTapped(int index) {
     setState(() {
@@ -27,7 +36,7 @@ class _EventPageState extends State<EventPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Event'),
+        title: Text(widget.event.name), // Display event name in app bar
       ),
       body: Center(
         child: _widgetOptions.elementAt(_selectedIndex),
@@ -55,6 +64,43 @@ class _EventPageState extends State<EventPage> {
         selectedItemColor: Theme.of(context).colorScheme.primary,
         unselectedItemColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
         onTap: _onItemTapped,
+      ),
+    );
+  }
+}
+
+class _EventInformationTab extends StatelessWidget {
+  final Event event;
+
+  const _EventInformationTab({required this.event});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            event.name,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          const SizedBox(height: 8.0),
+          Text(
+            event.date,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8.0),
+          Text(
+            event.locationAddress,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: 16.0),
+          Text(
+            event.about,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+        ],
       ),
     );
   }

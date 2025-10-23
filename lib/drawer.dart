@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'login_page.dart';
+import 'saved_events_page.dart'; // Import the new page
 
 class MenuDrawer extends StatelessWidget {
   const MenuDrawer({super.key});
@@ -39,7 +40,13 @@ class MenuDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.event),
             title: const Text('Saved Events'),
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context); // Close the drawer
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SavedEventsPage()),
+              );
+            },
           ),
           ListTile(
             leading: const Icon(Icons.settings),
