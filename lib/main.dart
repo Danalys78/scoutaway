@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:scoutaway/login_page.dart';
 import 'util.dart';
 import 'theme.dart';
 import 'drawer.dart';
@@ -12,8 +14,25 @@ void main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  User? _user;
+
+  @override
+  void initState() {
+    super.initState();
+    FirebaseAuth.instance.authStateChanges().listen((User? user) {
+      setState(() {
+        _user = user;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +44,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Scoutaway',
       theme: brightness == Brightness.light ? theme.light() : theme.dark(),
-      home: const HomePage(),
+      home: _user == null ? const LoginPage() : const HomePage(),
     );
   }
 }
@@ -53,7 +72,9 @@ class HomePage extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const UserProfilePage()),
+                MaterialPageRoute(
+                  builder: (context) => const UserProfilePage(),
+                ),
               );
             },
           ),

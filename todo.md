@@ -20,18 +20,16 @@
 
 ## Phase 2: User Authentication & Anonymous Access
 
-- [ ] **Firebase Auth Setup:**
-  - [ ] Enable **Anonymous Authentication** in the Firebase console.
-  - [ ] Enable Email/Password and potentially Google/Apple sign-in methods.
-- [ ] **Anonymous Login:** Automatically sign users in anonymously when they first open the app.
-- [ ] **UI/UX for Auth:**
-  - [ ] Design and build the full login and registration screens.
+- [x] **Firebase Auth Setup:**
+  - [x] Enable **Anonymous Authentication** in the Firebase console.
+  - [x] Enable Email/Password and potentially Google/Apple sign-in methods.
+- [x] **Anonymous Login:** Automatically sign users in anonymously when they first open the app.
+- [x] **UI/UX for Auth:**
+  - [x] Design and build the full login and registration screens.
   - [ ] Create non-intrusive UI prompts for anonymous users.
 - [ ] **Account Linking:** Implement logic to link an anonymous user's data to a new, permanent account.
-- [ ] **State Management:** Manage user state (anonymous, logged in) and reflect this in the UI.
-- [ ]
-
-- [ ] **Profile Page:** Build the user profile page to display user information.
+- [x] **State Management:** Manage user state (anonymous, logged in) and reflect this in the UI.
+- [x] **Profile Page:** Build the user profile page to display user information.
 
 ## Phase 3: Event Display & Management
 

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'login_page.dart';
 
 class MenuDrawer extends StatelessWidget {
   const MenuDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final user = FirebaseAuth.instance.currentUser;
+
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
@@ -21,11 +25,17 @@ class MenuDrawer extends StatelessWidget {
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.login),
-            title: const Text('Sign In / Sign Up'),
-            onTap: () {},
-          ),
+          if (user == null || user.isAnonymous)
+            ListTile(
+              leading: const Icon(Icons.login),
+              title: const Text('Sign In / Sign Up'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                );
+              },
+            ),
           ListTile(
             leading: const Icon(Icons.event),
             title: const Text('Saved Events'),
