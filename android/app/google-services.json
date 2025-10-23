@@ -1,0 +1,30 @@
+
+{
+  "project_info": {
+    "project_number": "345433455917",
+    "project_id": "scoutaway",
+    "storage_bucket": "scoutaway.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:345433455917:android:46df089b58e3a2ad8e27a4",
+        "android_client_info": {
+          "package_name": "com.example.scoutaway"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQnQ-0vLTsgd-AXUH_SkT7aLnGNemo9Hw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
