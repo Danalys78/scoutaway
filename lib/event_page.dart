@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:scoutaway/models/event.dart';
+import 'package:scoutaway/map_page.dart';
 
 class EventPage extends StatefulWidget {
   final Event event;
@@ -20,7 +21,7 @@ class _EventPageState extends State<EventPage> {
     super.initState();
     _widgetOptions = <Widget>[
       _EventInformationTab(event: widget.event),
-      const Text('Map'),
+      MapPage(coordinates: widget.event.coordinates),
       const Text('Schedule'),
       const Text('Friends'),
     ];
@@ -62,7 +63,7 @@ class _EventPageState extends State<EventPage> {
         ],
         currentIndex: _selectedIndex,
         selectedItemColor: Theme.of(context).colorScheme.primary,
-        unselectedItemColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+        unselectedItemColor: Theme.of(context).colorScheme.onSurface.withAlpha( (0.6 * 255).round() ),
         onTap: _onItemTapped,
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'main.dart';
+import 'dart:developer';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -19,6 +20,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
   Future<void> _register() async {
     if (_formKey.currentState!.validate()) {
       if (_passwordController.text != _confirmPasswordController.text) {
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Passwords do not match')),
         );
@@ -31,11 +33,13 @@ class _RegistrationPageState extends State<RegistrationPage> {
           password: _passwordController.text,
         );
         await credential.user?.updateDisplayName(_nameController.text);
+        if (!mounted) return;
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const HomePage()),
         );
       } on FirebaseAuthException catch (e) {
+        if (!mounted) return;
         if (e.code == 'weak-password') {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('The password provided is too weak.')),
@@ -46,7 +50,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
           );
         }
       } catch (e) {
-        print(e);
+        log(e.toString());
       }
     }
   }

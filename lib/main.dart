@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:scoutaway/login_page.dart';
 import 'util.dart';
 import 'theme.dart';
 import 'drawer.dart';
-import 'event_page.dart';
+
 import 'user_profile_page.dart';
 import 'models/event.dart';
 import 'widgets/event_card.dart';
@@ -14,6 +15,8 @@ import 'widgets/event_card.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  // TODO: Replace with your Mapbox Access Token or use --dart-define
+  MapboxOptions.setAccessToken('pk.eyJ1IjoiZGFuYWx5cyIsImEiOiJjbTVleGRuZmY2MjhoMmlxN3ZmajFhbjlnIn0.wNIm3IxahAlOIicbGmbm_Q');
   runApp(const MyApp());
 }
 
@@ -130,7 +133,7 @@ class _HomePageState extends State<HomePage> {
                   borderSide: BorderSide.none,
                 ),
                 filled: true,
-                fillColor: Theme.of(context).colorScheme.surfaceVariant,
+                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
               ),
             ),
           ),

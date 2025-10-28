@@ -43,16 +43,19 @@
 
 ## Phase 4: Mapbox Integration & Core Map Features
 
-- [ ] **SDK Setup:** Add and configure the Mapbox Flutter SDK.
-- [ ] **Basic Map Display:** Load and center the map on the Event Page.
+- [x] **SDK Setup:** Add and configure the Mapbox Flutter SDK.
+- [x] **Basic Map Display:** Load and center the map on the Event Page.
 - [ ] **GeoJSON Rendering:**
   - [ ] Fetch and parse GeoJSON data from Firestore.
   - [ ] Render POIs with custom icons.
   - [ ] Render polygons and polylines.
 - [ ] **POI Interaction:**
+
   - [ ] Create a POI filter UI.
   - [ ] Implement filtering logic.
+
   - [ ] Display POI details in a bottom sheet.
+
 - [ ] **Map Controls:** Add buttons for user location and resetting the map view.
 
 ## Phase 5: Schedule & Friends Functionality
