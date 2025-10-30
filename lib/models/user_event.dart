@@ -1,3 +1,8 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'user_event.g.dart';
+
+@JsonSerializable(fieldRename: FieldRename.snake)
 class UserEvent {
   final String docId;
   final String userId;
@@ -11,21 +16,6 @@ class UserEvent {
     required this.isFavourite,
   });
 
-  factory UserEvent.fromJson(Map<String, dynamic> json) {
-    return UserEvent(
-      docId: json['doc_id'],
-      userId: json['user_id'],
-      eventId: json['event_id'],
-      isFavourite: json['is_favourite'],
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'doc_id': docId,
-      'user_id': userId,
-      'event_id': eventId,
-      'is_favourite': isFavourite,
-    };
-  }
+  factory UserEvent.fromJson(Map<String, dynamic> json) => _$UserEventFromJson(json);
+  Map<String, dynamic> toJson() => _$UserEventToJson(this);
 }

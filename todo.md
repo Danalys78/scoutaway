@@ -45,10 +45,10 @@
 
 - [x] **SDK Setup:** Add and configure the Mapbox Flutter SDK.
 - [x] **Basic Map Display:** Load and center the map on the Event Page.
-- [ ] **GeoJSON Rendering:**
-  - [ ] Fetch and parse GeoJSON data from Firestore.
-  - [ ] Render POIs with custom icons.
-  - [ ] Render polygons and polylines.
+- [x] **GeoJSON Rendering:**
+  - [x] Fetch and parse GeoJSON data from Firestore.
+  - [x] Render POIs with custom icons.
+  - [x] Render polygons and polylines.
 - [ ] **POI Interaction:**
 
   - [ ] Create a POI filter UI.

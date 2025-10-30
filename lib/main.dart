@@ -3,6 +3,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:provider/provider.dart';
+import 'package:scoutaway/services/authentication_service.dart';
 import 'package:scoutaway/login_page.dart';
 import 'util.dart';
 import 'theme.dart';
@@ -16,29 +18,14 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   // TODO: Replace with your Mapbox Access Token or use --dart-define
-  MapboxOptions.setAccessToken('pk.eyJ1IjoiZGFuYWx5cyIsImEiOiJjbTVleGRuZmY2MjhoMmlxN3ZmajFhbjlnIn0.wNIm3IxahAlOIicbGmbm_Q');
+  MapboxOptions.setAccessToken(
+    'pk.eyJ1IjoiZGFuYWx5cyIsImEiOiJjbTVleGRuZmY2MjhoMmlxN3ZmajFhbjlnIn0.wNIm3IxahAlOIicbGmbm_Q',
+  );
   runApp(const MyApp());
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  User? _user;
-
-  @override
-  void initState() {
-    super.initState();
-    FirebaseAuth.instance.authStateChanges().listen((User? user) {
-      setState(() {
-        _user = user;
-      });
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,11 +34,35 @@ class _MyAppState extends State<MyApp> {
     TextTheme textTheme = createTextTheme(context, "Poppins", "Poppins");
 
     MaterialTheme theme = MaterialTheme(textTheme);
-    return MaterialApp(
-      title: 'Scoutaway',
-      theme: brightness == Brightness.light ? theme.light() : theme.dark(),
-      home: _user == null ? const LoginPage() : const HomePage(),
+    return MultiProvider(
+      providers: [
+        Provider<AuthenticationService>(create: (_) => AuthenticationService()),
+        StreamProvider(
+          create: (context) =>
+              context.read<AuthenticationService>().authStateChanges,
+          initialData: null,
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Scoutaway',
+        theme: brightness == Brightness.light ? theme.light() : theme.dark(),
+        home: const AuthWrapper(),
+      ),
     );
+  }
+}
+
+class AuthWrapper extends StatelessWidget {
+  const AuthWrapper({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final firebaseUser = context.watch<User?>();
+
+    if (firebaseUser != null) {
+      return const HomePage();
+    }
+    return const LoginPage();
   }
 }
 
@@ -133,13 +144,17 @@ class _HomePageState extends State<HomePage> {
                   borderSide: BorderSide.none,
                 ),
                 filled: true,
-                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                fillColor: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest,
               ),
             ),
           ),
           Expanded(
             child: StreamBuilder<QuerySnapshot>(
-              stream: FirebaseFirestore.instance.collection('events').snapshots(),
+              stream: FirebaseFirestore.instance
+                  .collection('events')
+                  .snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return Center(child: Text('Error: ${snapshot.error}'));
@@ -149,7 +164,12 @@ class _HomePageState extends State<HomePage> {
                   return const Center(child: CircularProgressIndicator());
                 }
 
-                final allEvents = snapshot.data!.docs.map((doc) => Event.fromJson(doc.data() as Map<String, dynamic>)).toList();
+                final allEvents = snapshot.data!.docs
+                    .map(
+                      (doc) =>
+                          Event.fromJson(doc.data() as Map<String, dynamic>),
+                    )
+                    .toList();
 
                 final filteredEvents = allEvents.where((event) {
                   final nameLower = event.name.toLowerCase();
@@ -157,7 +177,7 @@ class _HomePageState extends State<HomePage> {
                   final searchQueryLower = _searchQuery.toLowerCase();
 
                   return nameLower.contains(searchQueryLower) ||
-                         locationLower.contains(searchQueryLower);
+                      locationLower.contains(searchQueryLower);
                 }).toList();
 
                 return GridView.builder(

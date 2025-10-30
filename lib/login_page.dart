@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
+import 'package:scoutaway/services/authentication_service.dart';
 import 'registration_page.dart';
 import 'main.dart';
-import 'dart:developer';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -19,9 +20,9 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> _login() async {
     if (_formKey.currentState!.validate()) {
       try {
-        await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: _emailController.text,
-          password: _passwordController.text,
+        await context.read<AuthenticationService>().signInWithEmailAndPassword(
+          _emailController.text,
+          _passwordController.text,
         );
         if (!mounted) return; // Check if the widget is still mounted
         Navigator.pushReplacement(
@@ -29,10 +30,15 @@ class _LoginPageState extends State<LoginPage> {
           MaterialPageRoute(builder: (context) => const HomePage()),
         );
       } on FirebaseAuthException catch (e) {
+        if (!mounted) return;
         if (e.code == 'user-not-found') {
-          log('No user found for that email.');
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('No user found for that email.')),
+          );
         } else if (e.code == 'wrong-password') {
-          log('Wrong password provided for that user.');
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Wrong password provided for that user.')),
+          );
         }
       }
     }

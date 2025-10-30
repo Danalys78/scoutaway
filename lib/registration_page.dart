@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
+import 'package:scoutaway/services/authentication_service.dart';
 import 'main.dart';
-import 'dart:developer';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -28,9 +29,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
       }
 
       try {
-        final credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
-          email: _emailController.text,
-          password: _passwordController.text,
+        final credential = await context.read<AuthenticationService>().createUserWithEmailAndPassword(
+          _emailController.text,
+          _passwordController.text,
         );
         await credential.user?.updateDisplayName(_nameController.text);
         if (!mounted) return;
@@ -50,7 +51,10 @@ class _RegistrationPageState extends State<RegistrationPage> {
           );
         }
       } catch (e) {
-        log(e.toString());
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString())),
+        );
       }
     }
   }

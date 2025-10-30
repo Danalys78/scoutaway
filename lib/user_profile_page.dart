@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
+import 'package:scoutaway/services/authentication_service.dart';
 import 'main.dart';
 import 'login_page.dart';
 
@@ -7,8 +9,8 @@ class UserProfilePage extends StatelessWidget {
   const UserProfilePage({super.key});
 
   Future<void> _logout(BuildContext context) async {
-    await FirebaseAuth.instance.signOut();
-    await FirebaseAuth.instance.signInAnonymously();
+    await context.read<AuthenticationService>().signOut();
+    await context.read<AuthenticationService>().signInAnonymously();
     if (!context.mounted) return;
     Navigator.pushAndRemoveUntil(
       context,
@@ -19,7 +21,7 @@ class UserProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = FirebaseAuth.instance.currentUser;
+    final user = context.watch<User?>();
 
     return Scaffold(
       appBar: AppBar(
