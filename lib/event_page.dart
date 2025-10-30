@@ -21,7 +21,7 @@ class _EventPageState extends State<EventPage> {
     super.initState();
     _widgetOptions = <Widget>[
       _EventInformationTab(event: widget.event),
-      MapPage(coordinates: widget.event.coordinates),
+      MapPage(event: widget.event),
       const Text('Schedule'),
       const Text('Friends'),
     ];
